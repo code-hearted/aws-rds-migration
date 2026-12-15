@@ -27,7 +27,7 @@ All evaluate 3 consecutive 5-minute periods and notify the SNS topic on *ALARM* 
 | `<project>-rds-memory-low` | Minimum freeable memory < threshold | 100 MiB |
 | `<project>-rds-connections-high` | Maximum connections > threshold | 50 |
 
-Response steps are in the [deployment guide](../docs/deployment.md#respond-to-an-alarm).
+Response steps are in the [getting started guide](../docs/getting-started.md#respond-to-an-alarm).
 
 ## Logs
 
@@ -39,4 +39,4 @@ Response steps are in the [deployment guide](../docs/deployment.md#respond-to-an
 
 ## Generate activity
 
-[`generate-rds-load.sh`](../app/scripts/generate-rds-load.sh) is optional and takes about 5 minutes ([how to run it](../docs/deployment.md#3-monitor)). Each round runs an aggregate query, an insert into a separate `load_test` table and a 1.2 s `SLEEP` (so it lands in the slow query log). Run it in two Session Manager windows to see more connections.
+[`generate-rds-load.sh`](../app/scripts/generate-rds-load.sh) is optional and takes about 5 minutes ([how to run it](../docs/getting-started.md#3-monitor)). Each round runs an aggregate query, an insert into a separate `load_test` table and a 1.2 s `SLEEP` (so it lands in the slow query log). Run it in two Session Manager windows to see more connections.

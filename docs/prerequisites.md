@@ -13,7 +13,7 @@
 ## AWS
 
 - An account where you can create VPC, EC2, RDS, IAM, SSM, CloudWatch and SNS resources.
-- Credentials configured locally: `aws login`, `aws configure` or SSO, with `AWS_PROFILE` set. See [Sign in to AWS](installation.md#2-configure-aws-credentials).
+- Credentials configured locally: `aws login`, `aws configure` or SSO, with `AWS_PROFILE` set. See [getting started](getting-started.md#2-configure-aws-credentials).
 - Defaults are Free Tier eligible: `t3.micro` (EC2) and `db.t4g.micro` (RDS).
 - Service quotas: 1 VPC, 1 EC2 instance, 1 RDS instance (defaults are enough).
 

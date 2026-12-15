@@ -45,4 +45,4 @@ before:  browser ──port forward──▶ web page ──▶ 127.0.0.1 (Maria
 after:   browser ──port forward──▶ web page ──TLS──▶ RDS for MySQL
 ```
 
-The cutover is one parameter change: set `db-host` to the RDS endpoint and the next page load uses RDS, with nothing restarted. Rolling back is setting it back to `127.0.0.1`. Steps and checks: [deployment guide](../docs/deployment.md#2-migrate-and-cut-over).
+The cutover is one parameter change: set `db-host` to the RDS endpoint and the next page load uses RDS, with nothing restarted. Rolling back is setting it back to `127.0.0.1`. Steps and checks: [getting started](../docs/getting-started.md#cut-over-and-roll-back).

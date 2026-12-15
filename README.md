@@ -79,7 +79,7 @@ A 3-hour run costs about $0.12. Run `terraform destroy` when done. Details: [cos
 - AWS CLI v2 with the Session Manager plugin, signed in (`aws sts get-caller-identity` shows your account)
 - Region: `eu-west-2` (change it in `terraform.tfvars`)
 
-Install and sign in: [installation](docs/installation.md).
+Install and sign in: [getting started](docs/getting-started.md).
 
 ## Deployment steps
 
@@ -161,7 +161,7 @@ aws cloudwatch set-alarm-state --region eu-west-2 --alarm-name rds-migration-rds
   --state-value ALARM --state-reason "Notification test"     # an ALARM email, then OK
 ```
 
-Full walkthrough with checks, rollback, a load generator, alarm response, password rotation and restore: [deployment guide](docs/deployment.md).
+Full walkthrough with checks, rollback, a load generator, alarm response, password rotation and restore: [getting started](docs/getting-started.md).
 
 ## Next steps
 
@@ -190,7 +190,7 @@ cd infra/terraform
 terraform destroy                              # "Destroy complete! Resources: 36 destroyed."
 ```
 
-This also removes a restored copy if you made one. Snapshots and how to check nothing is left: [deployment guide, clean up](docs/deployment.md#5-clean-up).
+This also removes a restored copy if you made one. Snapshots and how to check nothing is left: [getting started, clean up](docs/getting-started.md#5-clean-up).
 
 ## Repository layout
 
@@ -198,7 +198,7 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 .
 ├── app/scripts/          migration, verification and optional test scripts
 ├── architecture/         diagram (.drawio + .png) and data flow
-├── docs/                 prerequisites, installation, deployment, configuration, ...
+├── docs/                 prerequisites, getting started, configuration, ...
 ├── infra/
 │   ├── scripts/          user-data.sh: MariaDB, sample data, web page
 │   └── terraform/        root module + modules/{network,compute,database,monitoring}
@@ -212,8 +212,8 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 | Topic | |
 |---|---|
 | Design | [architecture](docs/architecture.md) · [data flow](architecture/data-flow.md) · [security](docs/security.md) · [cost](docs/cost.md) |
-| Setup | [prerequisites](docs/prerequisites.md) · [installation](docs/installation.md) · [configuration](docs/configuration.md) |
-| Using it | [deployment guide](docs/deployment.md) · [troubleshooting](docs/troubleshooting.md) · [monitoring reference](monitoring/README.md) |
+| Setup | [prerequisites](docs/prerequisites.md) · [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) |
+| Using it | [troubleshooting](docs/troubleshooting.md) · [monitoring reference](monitoring/README.md) |
 
 ## Licence
 

@@ -45,7 +45,7 @@ Terraform also reads `infra/scripts/user-data.sh` (the host's first-boot script)
 | Terraform, not the CLI or console | Reviewable and repeatable; one command to destroy | Needs Terraform ≥ 1.11; the state file must be protected |
 | Public subnet, no inbound rules | No NAT gateway to pay for | Needs a public IP. Production: private subnet with VPC endpoints |
 | Session Manager, not SSH | No open ports, no keys | Needs the Session Manager plugin |
-| Write-only password | Never in the plan or state file | Needs Terraform ≥ 1.11. Rotating it: [deployment guide](deployment.md#rotate-the-master-password) |
+| Write-only password | Never in the plan or state file | Needs Terraform ≥ 1.11. Rotating it: [getting started](getting-started.md#rotate-the-master-password) |
 | Parameter Store, not Secrets Manager | Free; the cutover is one value | No automatic rotation |
 | TLS required | Every connection to RDS is encrypted | Clients need the RDS certificate bundle |
 | `mysqldump`, not AWS Database Migration Service (DMS) | Simple; no extra service | Needs a short write freeze. Near-zero downtime needs DMS with change data capture (CDC) |

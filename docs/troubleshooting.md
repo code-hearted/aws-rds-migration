@@ -26,7 +26,7 @@
 
 ## Alarms
 
-Each alarm evaluates three 5-minute periods, so it fires after about 15 minutes of the condition. Thresholds are in the [alarm reference](../monitoring/README.md#alarms). Steps to follow: [respond to an alarm](deployment.md#respond-to-an-alarm).
+Each alarm evaluates three 5-minute periods, so it fires after about 15 minutes of the condition. Thresholds are in the [alarm reference](../monitoring/README.md#alarms). Steps to follow: [respond to an alarm](getting-started.md#respond-to-an-alarm).
 
 | Alarm | Likely cause | Diagnose | Mitigate |
 |---|---|---|---|
@@ -57,7 +57,7 @@ mysql --host=<endpoint> --user=<username> --password \
 One owner, so escalation is a sequence, not a team:
 
 1. This page, for known errors.
-2. Rebuild from code: everything except the data is Terraform ([clean up](deployment.md#5-clean-up), then [provision](deployment.md#1-provision)). Bring the data back from a backup ([restore](deployment.md#restore-from-a-backup)) or by re-running the migration ([migrate](deployment.md#migrate)).
+2. Rebuild from code: everything except the data is Terraform ([clean up](getting-started.md#5-clean-up), then [provision](getting-started.md#1-provision)). Bring the data back from a backup ([restore](getting-started.md#restore-from-a-backup)) or by re-running the migration ([migrate](getting-started.md#migrate)).
 3. AWS: check the [AWS Health Dashboard](https://health.aws.amazon.com/health/status) for a regional problem. Technical support cases need a paid AWS Support plan; Basic covers account and billing only.
 
 Note the start time, the alarm or error text and the last step completed.

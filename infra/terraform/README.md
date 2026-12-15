@@ -30,4 +30,4 @@ terraform plan -out tfplan
 terraform apply tfplan
 ```
 
-Full deployment steps: [docs/deployment.md](../../docs/deployment.md).
+Full deployment steps: [docs/getting-started.md](../../docs/getting-started.md).
