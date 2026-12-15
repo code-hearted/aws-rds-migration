@@ -11,6 +11,8 @@ Self-managed databases on EC2 require manual patching, backups, and scaling. Thi
 
 You migrate a local MariaDB database on EC2 to Amazon RDS for MySQL, with all infrastructure built as code in Terraform.
 
+**DevOps/CloudOps practices:** Infrastructure as Code, automated provisioning, zero-downtime cutover, blue-green migration, observability, alerting, secrets management, automated backups
+
 ### What this demonstrates
 
 | # | Skill | How | Where |
@@ -22,8 +24,6 @@ You migrate a local MariaDB database on EC2 to Amazon RDS for MySQL, with all in
 **Services:** Amazon RDS, Amazon EC2, Amazon CloudWatch · Amazon VPC, AWS Systems Manager (Parameter Store, Session Manager), IAM, Amazon SNS
 
 **Tools**: Terraform, AWS CLI, Bash, mysqldump, Git
-
-**DevOps/CloudOps practices:** Infrastructure as Code, automated provisioning, zero-downtime deployment, blue-green migration, observability, proactive alerting, incident response runbooks, secrets management, automated backups
 
 ![Architecture](architecture/architecture-diagram.png)
 
