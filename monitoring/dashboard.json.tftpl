@@ -1,0 +1,94 @@
+{
+  "widgets": [
+    {
+      "type": "alarm",
+      "x": 0, "y": 0, "width": 24, "height": 3,
+      "properties": {
+        "title": "Alarm status",
+        "alarms": ${jsonencode(alarm_arns)}
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 3, "width": 12, "height": 6,
+      "properties": {
+        "title": "CPU utilization (%)",
+        "region": "${region}", "view": "timeSeries", "stat": "Average", "period": 60,
+        "metrics": [["AWS/RDS", "CPUUtilization", "DBInstanceIdentifier", "${db_id}"]],
+        "yAxis": { "left": { "min": 0, "max": 100 } }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 3, "width": 12, "height": 6,
+      "properties": {
+        "title": "Database connections",
+        "region": "${region}", "view": "timeSeries", "stat": "Maximum", "period": 60,
+        "metrics": [["AWS/RDS", "DatabaseConnections", "DBInstanceIdentifier", "${db_id}"]]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 9, "width": 12, "height": 6,
+      "properties": {
+        "title": "Freeable memory (bytes)",
+        "region": "${region}", "view": "timeSeries", "stat": "Minimum", "period": 60,
+        "metrics": [["AWS/RDS", "FreeableMemory", "DBInstanceIdentifier", "${db_id}"]]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 9, "width": 12, "height": 6,
+      "properties": {
+        "title": "Free storage space (bytes)",
+        "region": "${region}", "view": "timeSeries", "stat": "Minimum", "period": 300,
+        "metrics": [["AWS/RDS", "FreeStorageSpace", "DBInstanceIdentifier", "${db_id}"]]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 15, "width": 12, "height": 6,
+      "properties": {
+        "title": "Read / write IOPS",
+        "region": "${region}", "view": "timeSeries", "stat": "Average", "period": 60,
+        "metrics": [
+          ["AWS/RDS", "ReadIOPS", "DBInstanceIdentifier", "${db_id}"],
+          ["AWS/RDS", "WriteIOPS", "DBInstanceIdentifier", "${db_id}"]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 15, "width": 12, "height": 6,
+      "properties": {
+        "title": "Read / write latency (seconds)",
+        "region": "${region}", "view": "timeSeries", "stat": "Average", "period": 60,
+        "metrics": [
+          ["AWS/RDS", "ReadLatency", "DBInstanceIdentifier", "${db_id}"],
+          ["AWS/RDS", "WriteLatency", "DBInstanceIdentifier", "${db_id}"]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 21, "width": 12, "height": 6,
+      "properties": {
+        "title": "Network throughput (bytes/s)",
+        "region": "${region}", "view": "timeSeries", "stat": "Average", "period": 60,
+        "metrics": [
+          ["AWS/RDS", "NetworkReceiveThroughput", "DBInstanceIdentifier", "${db_id}"],
+          ["AWS/RDS", "NetworkTransmitThroughput", "DBInstanceIdentifier", "${db_id}"]
+        ]
+      }
+    },
+    {
+      "type": "log",
+      "x": 12, "y": 21, "width": 12, "height": 6,
+      "properties": {
+        "title": "Slow queries (latest)",
+        "region": "${region}", "view": "table",
+        "query": "SOURCE '/aws/rds/instance/${db_id}/slowquery' | fields @timestamp, @message | sort @timestamp desc | limit 20"
+      }
+    }
+  ]
+}

@@ -27,3 +27,6 @@ dump-*.sql
 
 # Other
 architecture/*.drawio
+
+# Raw / unprocessed screenshots (personal captures, not project evidence)
+screenshots/raw/
