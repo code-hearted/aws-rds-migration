@@ -198,7 +198,7 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 .
 ├── app/scripts/          migration, verification and optional test scripts
 ├── architecture/         diagram (.drawio + .png) and data flow
-├── docs/                 prerequisites, getting started, configuration, ...
+├── docs/                 getting started, configuration, architecture, ...
 ├── infra/
 │   ├── scripts/          user-data.sh: MariaDB, sample data, web page
 │   └── terraform/        root module + modules/{network,compute,database,monitoring}
@@ -212,7 +212,7 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 | Topic | |
 |---|---|
 | Design | [architecture](docs/architecture.md) · [data flow](architecture/data-flow.md) · [security](docs/security.md) · [cost](docs/cost.md) |
-| Setup | [prerequisites](docs/prerequisites.md) · [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) |
+| Setup | [getting started](docs/getting-started.md) · [configuration](docs/configuration.md) |
 | Using it | [troubleshooting](docs/troubleshooting.md) · [monitoring reference](monitoring/README.md) |
 
 ## Licence

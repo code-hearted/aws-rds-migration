@@ -6,7 +6,19 @@ Commands run on your machine from `infra/terraform` unless marked *on the host* 
 
 ## Prerequisites & setup
 
+Before you start:
+
+- An AWS account with permission to create VPC, EC2, RDS, IAM, SSM, CloudWatch and SNS resources. For a personal sandbox, `AdministratorAccess` is simplest; for shared accounts, scope a role to those services.
+- Free Tier eligible by default: `t3.micro` (EC2) and `db.t4g.micro` (RDS), 1 VPC, 1 EC2 instance, 1 RDS instance.
+
 ### 1. Install tools
+
+| Tool | Version | Used for |
+|---|---|---|
+| Terraform | ≥ 1.11 | Write-only arguments keep the DB password out of state |
+| AWS CLI | v2 (2.32+ for `aws login`) | Sign-in, outputs, smoke test, Session Manager |
+| Session Manager plugin | latest | `aws ssm start-session` |
+| Bash | 4+ | `tests/smoke-test.sh` |
 
 ```bash
 # macOS
