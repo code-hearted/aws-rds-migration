@@ -1,11 +1,11 @@
+Self-managed databases on EC2 require manual patching, backups, and scaling. This project migrates one to Amazon RDS, which handles all of that automatically — using only Terraform and a shell script, with zero downtime for a small database.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/images/github-rds-migration-banner.png">
     <img src=".github/assets/images/github-rds-migration-banner.png" alt="Database migration: MariaDB on EC2 to Amazon RDS for MySQL">
   </picture>
 </p>
-
-Self-managed databases on EC2 require manual patching, backups, and scaling. This project migrates one to Amazon RDS, which handles all of that automatically — using only Terraform and a shell script, with zero downtime for a small database.
 
 Move a self-managed database to a managed one: Terraform builds the target, `mysqldump` moves the data, Amazon CloudWatch monitors the result.
 
