@@ -26,7 +26,6 @@ dump-*.sql
 *.txt
 
 # Other
-architecture/*.drawio
 
 # Raw / unprocessed screenshots (personal captures, not project evidence)
 evidence/raw/
