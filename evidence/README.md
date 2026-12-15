@@ -1,6 +1,6 @@
 # Screenshots
 
-Evidence for each step, numbered in the order they were taken. Files with the same number belong to the same step. The 📸 markers in the [getting started guide](../docs/getting-started.md) show when each one is taken.
+Evidence for each step, numbered in the order they were taken. Files with the same number belong to the same step. The 📸 markers in the [deployment guide](../docs/deployment.md) show when each one is taken.
 
 | File | Step | Shows |
 |---|---|---|

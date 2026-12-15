@@ -1,6 +1,6 @@
-# Monitoring
+# Monitoring & Observability
 
-Managed by `infra/terraform/modules/monitoring`. The dashboard layout lives here in [`dashboard.json.tftpl`](dashboard.json.tftpl), so it can be edited (or pasted from the console's *View/edit source*) without touching Terraform code.
+Operational monitoring configuration managed by `infra/terraform/modules/monitoring`. Dashboard layout in [`dashboard.json.tftpl`](dashboard.json.tftpl) enables GitOps workflow—edit in source control, not the console.
 
 ## Dashboard `<project>-rds`
 
@@ -16,18 +16,18 @@ Managed by `infra/terraform/modules/monitoring`. The dashboard layout lives here
 | Network throughput | `NetworkReceiveThroughput`, `NetworkTransmitThroughput` | Average |
 | Slow queries | Logs Insights on `/aws/rds/instance/<id>/slowquery` | latest 20 |
 
-## Alarms
+## Alarms (Proactive Monitoring)
 
-All evaluate 3 consecutive 5-minute periods and notify the SNS topic on *ALARM* and *OK*.
+All alarms evaluate 3 consecutive 5-minute periods (15 minutes total) before triggering, reducing false positives. Notifications sent via SNS on state transitions (*OK* ↔ *ALARM*).
 
-| Alarm | Condition | Default |
-|---|---|---|
-| `<project>-rds-cpu-high` | Average CPU > threshold | 80 % |
-| `<project>-rds-storage-low` | Minimum free storage < threshold | 2 GiB |
-| `<project>-rds-memory-low` | Minimum freeable memory < threshold | 100 MiB |
-| `<project>-rds-connections-high` | Maximum connections > threshold | 50 |
+| Alarm | Condition | Default Threshold | MTTR Impact |
+|---|---|---|---|
+| `<project>-rds-cpu-high` | Average CPU > threshold | 80% | High CPU indicates query inefficiency or undersized instance |
+| `<project>-rds-storage-low` | Minimum free storage < threshold | 2 GiB | Prevents out-of-space failures, data loss |
+| `<project>-rds-memory-low` | Minimum freeable memory < threshold | 100 MiB | Low memory causes swap, degrades performance |
+| `<project>-rds-connections-high` | Maximum connections > threshold | 50 | Connection leaks or traffic spike, may exhaust connection pool |
 
-Response steps are in the [getting started guide](../docs/getting-started.md#respond-to-an-alarm).
+Incident response runbook: [deployment guide, alarm response](../docs/deployment.md#alarm-response).
 
 ## Logs
 

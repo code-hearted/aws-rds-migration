@@ -26,7 +26,7 @@
 
 ## Alarms
 
-Each alarm evaluates three 5-minute periods, so it fires after about 15 minutes of the condition. Thresholds are in the [alarm reference](../monitoring/README.md#alarms). Steps to follow: [respond to an alarm](getting-started.md#respond-to-an-alarm).
+Each alarm evaluates three 5-minute periods, so it fires after about 15 minutes of the condition. Thresholds are in the [alarm reference](../monitoring/README.md#alarms). Steps to follow: [alarm response procedure](deployment.md#alarm-response).
 
 | Alarm | Likely cause | Diagnose | Mitigate |
 |---|---|---|---|
