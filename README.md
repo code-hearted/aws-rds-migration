@@ -7,8 +7,6 @@ Self-managed databases on EC2 require manual patching, backups, and scaling. Thi
   </picture>
 </p>
 
-Move a self-managed database to a managed one: Terraform builds the target, `mysqldump` moves the data, Amazon CloudWatch monitors the result.
-
 ![Architecture](architecture/architecture-diagram.png)
 
 ## Overview
