@@ -1,4 +1,4 @@
-# Cost estimation
+# Cost
 
 **Free Tier cost (November 2026): $0.** The defaults stay within the AWS Free Tier. Without Free Tier allowances or credits, the build costs the figures below.
 

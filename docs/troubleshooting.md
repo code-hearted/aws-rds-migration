@@ -52,15 +52,9 @@ mysql --host=<endpoint> --user=<username> --password \
   --ssl-ca=/etc/pki/rds/global-bundle.pem --ssl-verify-server-cert appdb
 ```
 
-## Escalation
+## If you get stuck
 
-One owner, so escalation is a sequence, not a team:
-
-1. This page, for known errors.
-2. Rebuild from code: everything except the data is Terraform ([clean up](getting-started.md#5-clean-up), then [provision](getting-started.md#1-provision)). Bring the data back from a backup ([restore](getting-started.md#restore-from-a-backup)) or by re-running the migration ([migrate](getting-started.md#migrate)).
-3. AWS: check the [AWS Health Dashboard](https://health.aws.amazon.com/health/status) for a regional problem. Technical support cases need a paid AWS Support plan; Basic covers account and billing only.
-
-Note the start time, the alarm or error text and the last step completed.
+Check this page first for known errors. If the problem isn't here, everything except the data can be rebuilt from code — run `terraform destroy` then `terraform apply`, and restore the data from a backup or by re-running the migration. For regional AWS issues, check the [AWS Health Dashboard](https://health.aws.amazon.com/health/status).
 
 ## Useful commands
 

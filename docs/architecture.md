@@ -71,20 +71,3 @@ flowchart LR
 
 RDS is the slowest resource (10–15 minutes) and builds alongside EC2. One order is set by hand: EC2 waits for the `/app/*` parameters (`depends_on`), because the host reads the app password on first boot. The master password parameter depends on nothing, so it's created straight away.
 
-## Scope
-
-| In scope | Out of scope |
-|---|---|
-| One region, Free Tier sizes | Multi-region, production sizing |
-| `mysqldump` | DMS, near-zero downtime |
-| Session Manager, Parameter Store | VPN, bastion hosts, secret rotation |
-| Git branches merged into `trunk` | CI/CD pipeline |
-
-## Risks
-
-| Risk | Mitigation |
-|---|---|
-| Resources left running cost money | `terraform destroy` after each session; an AWS Budget alert |
-| Writes during the dump are missed | Stop writes first; `verify-migration.sh` catches differences |
-| The dump won't import | The script removes the sandbox line and `DEFINER` clauses |
-| The cutover breaks the page | Roll back: set `db-host` to `127.0.0.1` |
