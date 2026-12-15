@@ -1,4 +1,4 @@
-Self-managed databases on EC2 require manual patching, backups, and scaling. This project migrates one to Amazon RDS, which handles all of that automatically — using only Terraform and a shell script, with zero downtime for a small database.
+Self-managed databases on EC2 require manual patching, backups, and scaling. This project shows you how to migrate one to Amazon RDS, which handles all of that automatically — using only Terraform and a shell script, with zero downtime for a small database.
 
 <p align="center">
   <picture>
@@ -11,7 +11,7 @@ Self-managed databases on EC2 require manual patching, backups, and scaling. Thi
 
 ## Overview
 
-Migrates data from a local MariaDB database on EC2 to Amazon RDS for MySQL, with all infrastructure built as code in Terraform.
+You migrate a local MariaDB database on EC2 to Amazon RDS for MySQL, with all infrastructure built as code in Terraform.
 
 ### What this demonstrates
 
@@ -25,12 +25,12 @@ Migrates data from a local MariaDB database on EC2 to Amazon RDS for MySQL, with
 
 **Tools**: Terraform, AWS CLI, Bash, mysqldump, Git
 
-### Architecture
+### How it works
 
 1. Terraform builds the VPC, the EC2 source host and RDS for MySQL 8.4 in private subnets, and stores the master password in Parameter Store (`/rds-migration/rds/master-password`).
-2. First boot builds a stand-in for the existing server. It installs MariaDB, loads the sample `appdb` and starts a web page that reads its database host from Parameter Store on every request.
-3. Over Session Manager, `mysqldump` copies `appdb` to RDS over TLS; a row count check compares the two.
-4. Changing one parameter, `/rds-migration/app/db-host`, from `127.0.0.1` to the RDS endpoint points the web page at RDS. Setting it back to `127.0.0.1` rolls back.
+2. On first boot, the host installs MariaDB, loads the sample `appdb` and starts a web page that reads its database host from Parameter Store on every request.
+3. Over Session Manager, you run `mysqldump` to copy `appdb` to RDS over TLS; a row count check confirms the two match.
+4. You change one parameter, `/rds-migration/app/db-host`, from `127.0.0.1` to the RDS endpoint — the web page switches to RDS. Setting it back rolls back.
 5. CloudWatch collects RDS metrics and logs; four alarms (such as `rds-migration-rds-cpu-high`) notify the SNS topic `rds-migration-alarms`, which emails you.
 
 Components and design decisions: [architecture](docs/architecture.md).  
@@ -90,7 +90,7 @@ terraform plan -out tfplan                     # review what will be created
 terraform apply tfplan
 ```
 
-Creates 36 resources in 10–15 minutes, mostly RDS. If you set `alarm_email`, confirm the AWS email or alarm emails won't arrive.
+Creates 36 resources in 10–15 minutes, mostly RDS. If you set `alarm_email`, confirm the AWS subscription email or alarm notifications won't arrive.
 
 ## Deployment validation
 
@@ -188,7 +188,7 @@ cd infra/terraform
 terraform destroy                              # "Destroy complete! Resources: 36 destroyed."
 ```
 
-This also removes a restored copy if you made one. Snapshots and how to check nothing is left: [getting started, clean up](docs/getting-started.md#5-clean-up).
+This also removes a restored copy if you made one. For snapshots and how to verify nothing is left: [getting started, clean up](docs/getting-started.md#5-clean-up).
 
 ## Repository layout
 
