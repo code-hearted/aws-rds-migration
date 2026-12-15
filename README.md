@@ -20,7 +20,7 @@ Migrates data from a local MariaDB database on EC2 to Amazon RDS for MySQL, with
 | # | Skill | How | Where |
 |---|-------|-----|-------|
 | 1 | Build the infrastructure as code  | Terraform modules: network (VPC, subnets, internet gateway, security groups), compute (EC2 source host, IAM role), database (RDS for MySQL, Parameter Store), monitoring (CloudWatch, SNS). User data installs MariaDB and loads the sample data | [`infra/terraform`](infra/terraform) |
-| 2 | Migrate MariaDB on EC2 to RDS | `mysqldump` → compatibility fixes → TLS import → verification → cutover (switching the web page to the new database) via Parameter Store | [`app/migration`](app/migration) |
+| 2 | Migrate MariaDB on EC2 to RDS | `mysqldump` → compatibility fixes → TLS import → verification → cutover (switching the web page to the new database) via Parameter Store | [`app/scripts`](app/scripts) |
 | 3 | Monitor RDS with CloudWatch | Dashboard, 4 alarms → SNS, error and slow query logs | [`monitoring`](monitoring) |
 
 **Services:** Amazon RDS, Amazon EC2, Amazon CloudWatch · Amazon VPC, AWS Systems Manager (Parameter Store, Session Manager), IAM, Amazon SNS
@@ -136,7 +136,7 @@ $(terraform output -raw connect_command)       # Session Manager shell on the so
 
 # on the host
 sudo git clone https://github.com/code-hearted/rds-migration.git /opt/rds-migration
-cd /opt/rds-migration/app/migration
+cd /opt/rds-migration/app/scripts
 sudo ./migrate-mariadb-to-rds.sh               # dump, fix for MySQL, import over TLS, create appuser
 sudo ./verify-migration.sh                     # every table OK, "All tables match."
 ```
@@ -173,11 +173,15 @@ Full walkthrough with checks, rollback, a load generator, alarm response, passwo
 
 ## What I learned
 
-- **MariaDB → MySQL isn't a straight copy.** Newer MariaDB dumps start with a sandbox-mode command that MySQL clients don't understand, and RDS refuses `DEFINER` clauses (error 1227), so the script fixes the dump before importing it.
-- **A migration makes two independent copies.** Writes after the cutover exist only on RDS, so a rollback is clean only until then. Keeping both in sync needs DMS with CDC.
-- **CloudWatch alarms can't publish to an SNS topic encrypted with the AWS managed key** (`alias/aws/sns`). The emails silently never arrive, so the topic is left unencrypted here; production needs a customer managed key.
-- **Secrets can stay out of Terraform state.** Write-only arguments send the password to AWS without storing it in the plan or state, and rotating it is a version bump.
-- **Small details break automation.** `$(terraform output -raw …)` fails if the command contains quotes, and the web page must see `127.0.0.1`, not `localhost`, or the MySQL client looks for a local socket instead of using TCP.
+- **MariaDB → MySQL isn't a straight copy.** Newer MariaDB dumps include a sandbox-mode command that MySQL clients don't understand, and RDS rejects `DEFINER` clauses (error 1227). I expected the two engines to be nearly identical and they mostly are — but those two edge cases would have broken an unscripted migration silently. It taught me to always test the import on a throwaway instance before the real cutover.
+
+- **A migration creates two independent databases the moment you cut over.** Any write to RDS after that point is gone if you roll back. I'd assumed rollback was always safe, but it's only safe if you haven't written new data to the target yet. For a database with active writes, `mysqldump` isn't enough — you'd need DMS with change data capture so both sides stay in sync up to the last second.
+
+- **CloudWatch alarms silently drop notifications if the SNS topic uses the AWS managed KMS key.** There's no error — the alarm fires, the publish just disappears. I only found it by checking the alarm action history. The fix (use a customer managed key with the right key policy) is straightforward once you know the cause, but it's the kind of thing that would go unnoticed in production until an incident happened and nobody got the email.
+
+- **Terraform write-only arguments keep secrets out of state.** The RDS master password is never written to the plan or state file — Terraform sends it directly to AWS and forgets it. Rotating it is a one-line version bump. I'd previously assumed the only way to avoid secrets in state was to manage them outside Terraform entirely, so this changed how I'd approach secrets in future projects.
+
+- **Small assumptions break automation in hard-to-diagnose ways.** `$(terraform output -raw …)` silently drops output if the value contains quotes. The web page fails to connect if the host is `localhost` instead of `127.0.0.1` because the MySQL client treats them differently (socket vs TCP). Neither failure gives you an obvious error message pointing at the real cause. I now treat every string that crosses a tool boundary as something that needs explicit testing.
 
 ## Clean-up
 
@@ -192,9 +196,9 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 
 ```
 .
-├── app/migration/        migration, verification and optional test scripts
+├── app/scripts/          migration, verification and optional test scripts
 ├── architecture/         diagram (.drawio + .png) and data flow
-├── docs/                 requirements, installation, deployment, configuration, ...
+├── docs/                 prerequisites, installation, deployment, configuration, ...
 ├── infra/
 │   ├── scripts/          user-data.sh: MariaDB, sample data, web page
 │   └── terraform/        root module + modules/{network,compute,database,monitoring}
@@ -208,7 +212,7 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 | Topic | |
 |---|---|
 | Design | [architecture](docs/architecture.md) · [data flow](architecture/data-flow.md) · [security](docs/security.md) · [cost](docs/cost.md) |
-| Setup | [requirements](docs/requirements.md) · [installation](docs/installation.md) · [configuration](docs/configuration.md) |
+| Setup | [prerequisites](docs/prerequisites.md) · [installation](docs/installation.md) · [configuration](docs/configuration.md) |
 | Using it | [deployment guide](docs/deployment.md) · [troubleshooting](docs/troubleshooting.md) · [monitoring reference](monitoring/README.md) |
 
 ## Licence

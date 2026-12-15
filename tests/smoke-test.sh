@@ -57,7 +57,7 @@ expect "dashboard exists" \
 if [[ "${1:-}" == "--data" ]]; then
   echo "Data (verify-migration.sh on the source host)"
   cmd_id=$(aws ssm send-command --instance-ids "$instance_id" --document-name AWS-RunShellScript \
-    --parameters 'commands=["/opt/rds-migration/app/migration/verify-migration.sh"]' --query Command.CommandId --output text)
+    --parameters 'commands=["/opt/rds-migration/app/scripts/verify-migration.sh"]' --query Command.CommandId --output text)
   aws ssm wait command-executed --command-id "$cmd_id" --instance-id "$instance_id" 2>/dev/null || true
   expect "source and target match" \
     "$(aws ssm get-command-invocation --command-id "$cmd_id" --instance-id "$instance_id" --query Status --output text)" "Success"

@@ -77,7 +77,7 @@ $(terraform output -raw connect_command)       # Session Manager shell on the so
 # on the host
 sudo su - ec2-user                             # optional: normal prompt and home folder
 sudo git clone https://github.com/code-hearted/rds-migration.git /opt/rds-migration   # first time only
-cd /opt/rds-migration/app/migration
+cd /opt/rds-migration/app/scripts
 ```
 
 📸 `04-session-manager.png`: the Session Manager shell on the source host (no SSH key used).
@@ -138,7 +138,7 @@ All tables match.
 
 📸 `06-verify.png`: the `verify-migration.sh` table, every row `OK`.
 
-[`migrate-mariadb-to-rds.sh`](../app/migration/migrate-mariadb-to-rds.sh) dumps, fixes the dump for MySQL, imports over TLS and creates `appuser`. [`verify-migration.sh`](../app/migration/verify-migration.sh) compares row counts; a `DIFFERENT` row means that table's counts differ, so stop and see [troubleshooting](troubleshooting.md) before the cutover.
+[`migrate-mariadb-to-rds.sh`](../app/scripts/migrate-mariadb-to-rds.sh) dumps, fixes the dump for MySQL, imports over TLS and creates `appuser`. [`verify-migration.sh`](../app/scripts/verify-migration.sh) compares row counts; a `DIFFERENT` row means that table's counts differ, so stop and see [troubleshooting](troubleshooting.md) before the cutover.
 
 The migration is safe to re-run: the dump drops and recreates each table, and stays in `/var/tmp/appdb.sql`. If it fails, it stops at the failing step (`set -e`): fix the cause and re-run. Nothing changes on the source, so there is nothing to roll back.
 
@@ -159,7 +159,7 @@ To run it without opening a shell:
 ```bash
 aws ssm send-command --region eu-west-2 --instance-ids "$(terraform output -raw source_instance_id)" \
   --document-name AWS-RunShellScript \
-  --parameters 'commands=["/opt/rds-migration/app/migration/migrate-mariadb-to-rds.sh","/opt/rds-migration/app/migration/verify-migration.sh"]'
+  --parameters 'commands=["/opt/rds-migration/app/scripts/migrate-mariadb-to-rds.sh","/opt/rds-migration/app/scripts/verify-migration.sh"]'
 ```
 
 Read the output in the command history in Systems Manager, or with `aws ssm get-command-invocation`.
@@ -178,7 +178,7 @@ aws ssm put-parameter --region eu-west-2 --overwrite \
 | When | Check | Expected |
 |---|---|---|
 | Straight away | Refresh the page | Green box, **Amazon RDS for MySQL**, same product table and revenue as before |
-| Straight away | Optional, on the host: `sudo ./insert-test-order.sh` ([script](../app/migration/insert-test-order.sh)), then refresh | *Test product hh:mm:ss* is the top row, so writes reach RDS. Remove it with `sudo ./insert-test-order.sh remove` before running `verify-migration.sh` again |
+| Straight away | Optional, on the host: `sudo ./insert-test-order.sh` ([script](../app/scripts/insert-test-order.sh)), then refresh | *Test product hh:mm:ss* is the top row, so writes reach RDS. Remove it with `sudo ./insert-test-order.sh remove` before running `verify-migration.sh` again |
 | After 30 minutes | `describe-alarms` (the last check in [deployment validation](../README.md#deployment-validation)) | All four alarms `OK` |
 
 📸 `07-web-after.png`: the green box with the RDS endpoint, MySQL 8.4, and the same product table as before.
@@ -209,11 +209,11 @@ aws logs tail /aws/rds/instance/rds-migration-mysql/slowquery --region eu-west-2
 
 📸 `08-connections-cli.png`: the `DatabaseConnections` data points, one a minute.
 
-The slow query log group appears after the first entry. An idle database shows flat lines, so to fill the dashboard and the log, run [`generate-rds-load.sh`](../app/migration/generate-rds-load.sh) (optional, about 5 minutes):
+The slow query log group appears after the first entry. An idle database shows flat lines, so to fill the dashboard and the log, run [`generate-rds-load.sh`](../app/scripts/generate-rds-load.sh) (optional, about 5 minutes):
 
 ```bash
 # on the host
-cd /opt/rds-migration/app/migration && sudo ./generate-rds-load.sh
+cd /opt/rds-migration/app/scripts && sudo ./generate-rds-load.sh
 ```
 
 📸 `08-dashboard.png`: the `rds-migration-rds` dashboard during the load (connections, IOPS and latency rising, slow queries listed).

@@ -45,4 +45,4 @@ The web page keeps its own `REGION` and path at the top of `/var/www/html/index.
 
 ## On the source host
 
-Each script in `app/migration/` opens with a settings block (`REGION`, `PREFIX`, `DB`, `CA`). If you change `region` or `project` in Terraform, change them there too. Connection details and the password come from Parameter Store.
+Each script in `app/scripts/` opens with a settings block (`REGION`, `PREFIX`, `DB`, `CA`). If you change `region` or `project` in Terraform, change them there too. Connection details and the password come from Parameter Store.

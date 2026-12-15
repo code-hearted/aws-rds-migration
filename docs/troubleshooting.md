@@ -6,7 +6,7 @@
 | `ExpiredToken: The security token included in the request is expired` during `terraform apply` | AWS sign-in expired while Terraform waited for RDS | Sign in again, wait for `aws rds wait db-instance-available`, then `terraform plan`: if RDS shows as tainted, `terraform untaint module.database.aws_db_instance.this`; if it shows as new, `terraform import module.database.aws_db_instance.this rds-migration-mysql`. Then plan and apply |
 | `start-session` fails: *TargetNotConnected* | SSM agent not registered yet, or no outbound HTTPS | Wait 2–3 minutes; check the instance has a public IP and `app-sg` allows 443 out |
 | `mysqldump: command not found` or missing `global-bundle.pem` | User data still running | `sudo tail -f /var/log/user-data.log` |
-| `./migrate-mariadb-to-rds.sh: Permission denied` after cloning | Scripts committed without the execute permission | Quick fix on the host: `sudo chmod +x *.sh`. Lasting fix on your machine: `git update-index --chmod=+x app/migration/*.sh tests/smoke-test.sh`, commit, merge and push |
+| `./migrate-mariadb-to-rds.sh: Permission denied` after cloning | Scripts committed without the execute permission | Quick fix on the host: `sudo chmod +x *.sh`. Lasting fix on your machine: `git update-index --chmod=+x app/scripts/*.sh tests/smoke-test.sh`, commit, merge and push |
 | `git clone` asks for credentials | Repository is private | Make it public, or clone with a token / `gh auth login` |
 | `ERROR at line 1: Unknown command '\-'` during import | The MariaDB *sandbox mode* line at the top of the dump, read by a MySQL client or an older MariaDB client | Handled by `migrate-mariadb-to-rds.sh`; if importing by hand: `sed -i '1{/999999/d}' dump.sql` |
 | `ERROR 1227 ... SUPER or SET_USER_ID privilege` | `DEFINER` clauses in views/routines | Handled by `migrate-mariadb-to-rds.sh`; by hand: `sed -i 's/DEFINER=\`[^\`]*\`@\`[^\`]*\`//g' dump.sql` |
@@ -30,7 +30,7 @@ Each alarm evaluates three 5-minute periods, so it fires after about 15 minutes 
 
 | Alarm | Likely cause | Diagnose | Mitigate |
 |---|---|---|---|
-| `…-cpu-high` | Expensive queries, or [`generate-rds-load.sh`](../app/migration/generate-rds-load.sh) still running | *Slow queries* widget; `SHOW FULL PROCESSLIST;` | Stop the load script; end the query (`KILL <id>;`); move to a larger class only if it stays high |
+| `…-cpu-high` | Expensive queries, or [`generate-rds-load.sh`](../app/scripts/generate-rds-load.sh) still running | *Slow queries* widget; `SHOW FULL PROCESSLIST;` | Stop the load script; end the query (`KILL <id>;`); move to a larger class only if it stays high |
 | `…-connections-high` | Connection leak, or the load script | `SHOW PROCESSLIST;` and look for many idle clients | Stop the offending client; `KILL <id>;` |
 | `…-memory-low` | Too many connections, large sort buffers | *Freeable memory* and *Database connections* widgets | Reduce connections; consider a larger class |
 | `…-storage-low` | Data growth, large temporary tables | *Free storage space* widget | Remove data, or raise `db_allocated_storage` and apply (beyond 20 GiB leaves the Free Tier) |
