@@ -1,6 +1,6 @@
 # Deployment guide
 
-The full walkthrough: every command, what to expect, how to undo it, and when to take each 📸 [screenshot](../screenshots/README.md). The [README](../README.md) has the short version.
+The full walkthrough: every command, what to expect, how to undo it, and when to take each 📸 [screenshot](../evidence/README.md). The [README](../README.md) has the short version.
 
 Commands run on your machine from `infra/terraform` unless marked *on the host* (the Session Manager shell). Something failed? See [troubleshooting](troubleshooting.md).
 

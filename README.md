@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+Self-managed databases on EC2 require manual patching, backups, and scaling. This project migrates one to Amazon RDS, which handles all of that automatically — using only Terraform and a shell script, with zero downtime for a small database.
+
 Move a self-managed database to a managed one: Terraform builds the target, `mysqldump` moves the data, Amazon CloudWatch monitors the result.
 
 ![Architecture](architecture/architecture-diagram.png)
@@ -34,7 +36,7 @@ Migrates data from a local MariaDB database on EC2 to Amazon RDS for MySQL, with
 5. CloudWatch collects RDS metrics and logs; four alarms (such as `rds-migration-rds-cpu-high`) notify the SNS topic `rds-migration-alarms`, which emails you.
 
 Components and design decisions: [architecture](docs/architecture.md).  
-Data flow: [architecture flow](architecture/architecture-flow.md).
+Data flow: [data flow](architecture/data-flow.md).
 
 ### Key concepts
 
@@ -52,9 +54,9 @@ Data flow: [architecture flow](architecture/architecture-flow.md).
 
 | Before: local MariaDB | After: Amazon RDS for MySQL |
 |---|---|
-| ![Web page reading the local MariaDB](screenshots/03-web-before.png) | ![Web page reading RDS after the cutover](screenshots/07-web-after.png) |
+| ![Web page reading the local MariaDB](evidence/03-web-before.png) | ![Web page reading RDS after the cutover](evidence/07-web-after.png) |
 
-Every step: [screenshots](screenshots/README.md).
+Every step: [evidence](evidence/README.md).
 
 ### Cost
 
@@ -68,7 +70,7 @@ Every step: [screenshots](screenshots/README.md).
 | CloudWatch, Parameter Store, SNS | 4 alarms, 1 dashboard, standard parameters, email | Free |
 | **Total** | | **$28.80** |
 
-A 3-hour run costs about $0.12. Run `terraform destroy` when done. Details: [cost estimation](docs/cost-estimation.md).
+A 3-hour run costs about $0.12. Run `terraform destroy` when done. Details: [cost](docs/cost.md).
 
 ## Prerequisites
 
@@ -197,7 +199,7 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 │   ├── scripts/          user-data.sh: MariaDB, sample data, web page
 │   └── terraform/        root module + modules/{network,compute,database,monitoring}
 ├── monitoring/           dashboard template and alarm reference
-├── screenshots/          evidence of each step
+├── evidence/             evidence of each step (screenshots)
 └── tests/                post-deploy checks in one script
 ```
 
@@ -205,7 +207,7 @@ This also removes a restored copy if you made one. Snapshots and how to check no
 
 | Topic | |
 |---|---|
-| Design | [architecture](docs/architecture.md) · [data flow](architecture/architecture-flow.md) · [security](docs/security.md) · [cost estimation](docs/cost-estimation.md) |
+| Design | [architecture](docs/architecture.md) · [data flow](architecture/data-flow.md) · [security](docs/security.md) · [cost](docs/cost.md) |
 | Setup | [requirements](docs/requirements.md) · [installation](docs/installation.md) · [configuration](docs/configuration.md) |
 | Using it | [deployment guide](docs/deployment.md) · [troubleshooting](docs/troubleshooting.md) · [monitoring reference](monitoring/README.md) |
 
