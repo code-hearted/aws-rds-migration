@@ -2,7 +2,7 @@
 
 Operational monitoring configuration managed by `infra/terraform/modules/monitoring`. Dashboard layout in [`dashboard.json.tftpl`](dashboard.json.tftpl) enables GitOps workflow—edit in source control, not the console.
 
-## Dashboard `<project>-rds`
+## Dashboard `rds-migration-rds`
 
 | Widget | Metric(s) | Statistic |
 |---|---|---|
@@ -22,10 +22,10 @@ All alarms evaluate 3 consecutive 5-minute periods (15 minutes total) before tri
 
 | Alarm | Condition | Default Threshold | MTTR Impact |
 |---|---|---|---|
-| `<project>-rds-cpu-high` | Average CPU > threshold | 80% | High CPU indicates query inefficiency or undersized instance |
-| `<project>-rds-storage-low` | Minimum free storage < threshold | 2 GiB | Prevents out-of-space failures, data loss |
-| `<project>-rds-memory-low` | Minimum freeable memory < threshold | 100 MiB | Low memory causes swap, degrades performance |
-| `<project>-rds-connections-high` | Maximum connections > threshold | 50 | Connection leaks or traffic spike, may exhaust connection pool |
+| `rds-migration-rds-cpu-high` | Average CPU > threshold | 80% | High CPU indicates query inefficiency or undersized instance |
+| `rds-migration-rds-storage-low` | Minimum free storage < threshold | 2 GiB | Prevents out-of-space failures, data loss |
+| `rds-migration-rds-memory-low` | Minimum freeable memory < threshold | 100 MiB | Low memory causes swap, degrades performance |
+| `rds-migration-rds-connections-high` | Maximum connections > threshold | 50 | Connection leaks or traffic spike, may exhaust connection pool |
 
 Incident response runbook: [deployment guide, alarm response](../docs/deployment.md#alarm-response).
 
